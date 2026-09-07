@@ -1,6 +1,6 @@
 # RRZE WordPress Plugin Engineering Standard: LLM Compact Baseline
 
-( Version: 1.19,  Date: 01.09.2026,  Source: https://github.com/RRZE-Webteam/SPEC/RRZE-WordPress-Plugin-LLM-Shortcut.md )
+( Version: 1.21,  Date: 07.09.2026,  Source: https://github.com/RRZE-Webteam/SPEC/RRZE-WordPress-Plugin-LLM-Shortcut.md )
 
 Status: Mandatory companion prompt for AI-assisted WordPress plugin work in the CMS offerings of RRZE
 
@@ -49,6 +49,7 @@ Use the normative words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, and 
 
 - Treat usability for non-technical editors and administrators as a primary functional requirement.
 - Use WordPress-native administration patterns, controls, notices, settings pages, and editor concepts when suitable Core equivalents exist.
+- Site-level plugin settings SHOULD normally be registered as a submenu page below the WordPress Settings menu. When using `add_submenu_page()`, use menu positions `90` or higher. Network-owned settings SHOULD analogously be placed below the appropriate Network Admin settings area unless a separate top-level menu is justified and documented.
 - Normal settings must be self-explanatory, task-oriented, safe by default, and free of unnecessary technical detail.
 - Separate advanced, rare, or risky settings into a clearly labeled `Advanced` / `Erweitert` area.
 - Provide clear labels, helpful descriptions, validation, and understandable error messages.
@@ -121,6 +122,7 @@ Apply this rule everywhere: **never trust input, never assume authorization, and
 
 - Every plugin MUST be maintained in Git, with GitHub or GitLab as its canonical repository.
 - `package.json` is the canonical source for version, compatibility, repository, and author metadata.
+- Versioning SHOULD follow a documented SemVer-oriented policy. Official SemVer separators `-` and `+` are allowed; `_` is also allowed as a build separator. For WordPress development, `-` or `_` SHOULD be preferred for development/build suffixes when this improves handling in scripts, asset URLs, CSS/JS debugging, package filenames, or WordPress tooling.
 - It MUST contain structured repository information, structured responsible author information, and compatibility values for required WordPress, tested WordPress, and required PHP versions.
 - A Node.js metadata synchronization script MUST propagate version and compatibility values to plugin headers, `readme.txt`, and every other required location.
 - Do not maintain the same version or compatibility value manually in several files.

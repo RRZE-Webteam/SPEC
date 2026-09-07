@@ -1,6 +1,6 @@
 # RRZE WordPress Theme Engineering Standard: LLM Compact Baseline
 
-( Version: 1.2,  Date: 01.09.2026,  Source: https://github.com/RRZE-Webteam/SPEC/RRZE-WordPress-Theme-LLM-Shortcut.md )
+( Version: 1.3,  Date: 07.09.2026,  Source: https://github.com/RRZE-Webteam/SPEC/RRZE-WordPress-Theme-LLM-Shortcut.md )
 
 Status: Mandatory companion prompt for AI-assisted WordPress theme work in the CMS offerings of RRZE.
 
@@ -96,6 +96,7 @@ Also consider the related RRZE specifications:
 - Production CSS and JavaScript MUST be minified and free of source maps.
 - Node/npm dependencies require `package-lock.json`.
 - Prefer `package.json` as canonical source for version, compatibility, repository, author, and build metadata. Synchronize duplicated metadata in `style.css`, `readme.txt`, `README.md`, constants, and build metadata.
+- Versioning SHOULD follow a documented SemVer-oriented policy. Official SemVer separators `-` and `+` are allowed; `_` is also allowed as a build separator. For WordPress development, `-` or `_` SHOULD be preferred for development/build suffixes when this improves handling in scripts, asset URLs, CSS/JS debugging, package filenames, or WordPress tooling.
 
 ## README, readme.txt, and Theme Metadata
 

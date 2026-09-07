@@ -1,6 +1,6 @@
 # RRZE WordPress Plugin Engineering Standard and AI Development Prompt
 
-( Version: 1.19,  Date: 01.09.2026,  Source: https://github.com/RRZE-Webteam/SPEC/RRZE-WordPress-Plugin.md )
+( Version: 1.21,  Date: 07.09.2026,  Source: https://github.com/RRZE-Webteam/SPEC/RRZE-WordPress-Plugin.md )
 
 > **Purpose:** This document defines the mandatory baseline for creating, extending, reviewing, and maintaining WordPress plugins intended for operation in RRZE/FAU environments.
 >
@@ -316,10 +316,10 @@ A normal plugin that also supports Multisite MUST NOT use `Network: true` merely
 
 # 6. Versioning
 
-Semantic Versioning SHOULD be used:
+Semantic Versioning SHOULD be used as the conceptual versioning model:
 
 ```text
-MAJOR.MINOR.PATCH_BUILD
+MAJOR.MINOR.PATCH[-PRERELEASE|_BUILD|+BUILD]
 ```
 
 Examples:
@@ -329,7 +329,9 @@ Examples:
 1.1.0
 1.1.1
 2.0.0
+2.5.3-dev17
 2.5.3_17
+2.5.3+17
 ```
 
 Interpretation:
@@ -337,7 +339,13 @@ Interpretation:
 - PATCH: backwards-compatible bug fix;
 - MINOR: backwards-compatible feature;
 - MAJOR: incompatible API, storage, configuration, or behavioral change;
-- BUILD: used for continous development within the dev branch
+- PRERELEASE or BUILD: used for development, testing, release candidates, CI builds, or continuous development within the `dev` branch.
+
+Official SemVer uses `-` for prerelease identifiers and `+` for build metadata. RRZE projects MAY also use `_` as a build separator where existing WordPress, CSS, JavaScript, packaging, or debugging workflows benefit from it.
+
+For WordPress development, `-` or `_` SHOULD be preferred for development and build suffixes when this makes versions easier to handle in scripts, asset URLs, CSS/JS debugging, package filenames, or WordPress-related tooling.
+
+The chosen separator and version policy MUST be documented, deterministic, and validated by tooling.
 
 The version number MUST have a single canonical source.
 
@@ -963,6 +971,12 @@ Choose the capability that matches the operation.
 Network settings MUST be exposed in Network Admin when they are network-owned.
 
 Site settings MUST be exposed in site admin when they are site-owned.
+
+If a plugin provides its own site-level settings page, it SHOULD normally be registered as a submenu page below the WordPress Settings menu.
+
+When registering such a settings page with `add_submenu_page()`, the menu position SHOULD use a value of `90` or higher to avoid crowding standard WordPress settings and commonly used infrastructure entries.
+
+Network-owned settings SHOULD analogously be placed below the appropriate Network Admin settings area unless the plugin has a documented operational reason for a separate top-level menu.
 
 Forms MUST use WordPress nonces.
 
@@ -1875,7 +1889,7 @@ Examples include:
 Thumbs.db
 *.tmp
 *.log
-mode_modules/
+node_modules/
 local environment files
 local credentials
 temporary build directories
@@ -2020,7 +2034,7 @@ The script MUST support the project's development/release workflow and MUST upda
 At minimum it SHOULD:
 
 1. read `package.json`;
-2. validate the version as Semantic Versioning;
+2. validate the version according to the documented SemVer-oriented project policy, including the permitted prerelease or build separator;
 3. update the version according to the requested mode;
 4. write the resulting version back to `package.json`;
 5. synchronize the plugin header version;
@@ -3492,7 +3506,7 @@ User UX: optimized for non-technical operators
 End-user web documentation: mandatory
 Network-wide license/API keys: Network Admin only and never visible/editable at site level
 Network settings: supported where infrastructure-wide configuration exists
-Versioning: Semantic Versioning
+Versioning: SemVer-oriented policy; `-`, `_`, and `+` suffix separators allowed when documented
 Release artifact: reproducible ZIP
 Production owner: mandatory
 ```

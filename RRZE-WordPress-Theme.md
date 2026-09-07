@@ -1,6 +1,6 @@
 # RRZE WordPress Theme Engineering Standard and AI Development Prompt
 
-( Version: 1.2,  Date: 01.09.2026,  Source: https://github.com/RRZE-Webteam/SPEC/RRZE-WordPress-Theme.md )
+( Version: 1.3,  Date: 07.09.2026,  Source: https://github.com/RRZE-Webteam/SPEC/RRZE-WordPress-Theme.md )
 
 > **Purpose:** This document defines the mandatory baseline for creating, extending, reviewing, and maintaining WordPress themes intended for operation in RRZE/FAU environments.
 >
@@ -266,10 +266,10 @@ The `Text Domain` MUST match the theme slug unless WordPress or project-specific
 
 ## 7.2 Versioning
 
-Semantic Versioning SHOULD be used:
+Semantic Versioning SHOULD be used as the conceptual versioning model:
 
 ```text
-MAJOR.MINOR.PATCH_BUILD
+MAJOR.MINOR.PATCH[-PRERELEASE|_BUILD|+BUILD]
 ```
 
 Examples:
@@ -279,8 +279,16 @@ Examples:
 1.1.0
 1.1.1
 2.0.0
+2.5.3-dev17
 2.5.3_17
+2.5.3+17
 ```
+
+Official SemVer uses `-` for prerelease identifiers and `+` for build metadata. RRZE projects MAY also use `_` as a build separator where existing WordPress, CSS, JavaScript, packaging, or debugging workflows benefit from it.
+
+For WordPress development, `-` or `_` SHOULD be preferred for development and build suffixes when this makes versions easier to handle in scripts, asset URLs, CSS/JS debugging, package filenames, or WordPress-related tooling.
+
+The chosen separator and version policy MUST be documented, deterministic, and validated by tooling.
 
 The version number MUST have a single canonical source.
 
