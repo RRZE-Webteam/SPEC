@@ -30,3 +30,5 @@ Für Rückfragen zu diesen Spezifikationen:
 | [RRZE-Crawler-Rules-Kurzbeschreibung.md](RRZE-Crawler-Rules-Kurzbeschreibung.md) | Vorgaben an FAU-Crawler | 1.0 | 01.09.2026 | Deutschsprachiger kurzer Auszug der wichtigsten Anforderungen an FAU-Crawler und schonendes automatisiertes Abrufen. |
 | [RRZE-Crawler-Rules-LLM-Shortcut.md](RRZE-Crawler-Rules-LLM-Shortcut.md) | FAU Crawler User-Agent Specification --- LLM/Agent Project Rules | 1.5 | 31.08.2026 | Normative LLM-/Agent-Regeln für FAU-Crawler-User-Agents und schonendes automatisiertes HTTP-Abrufen. |
 | [RRZE-Doc-LLM-Settings.md](RRZE-Doc-LLM-Settings.md) | Empfehlungen zur Einbindung der RRZE-Spezifikationen in LLM-Werkzeuge | 1.3 | 01.09.2026 | Empfehlungen zur zentralen Einbindung der WordPress- und Crawler-Standards in Claude, Cursor, Gemini, ChatGPT und Codex ohne Kopien in Projekt-Repositories. |
+| [Skills/](Skills) | Skills | 1.0 | 28.11.2026 | Sammlung verschiedener nützlicher Skills, nutzbare für verschiedene LLMs. |
+| [LLM/](LLM) | LLM Settings | 1.0 | 28.11.2026 | Sammlung an verschiedenen Beispielkonfigurationen für verschiedene LLMs. |
